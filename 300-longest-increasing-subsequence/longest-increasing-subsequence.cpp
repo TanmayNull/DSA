@@ -2,7 +2,7 @@ class Solution {
 public:
     int lengthOfLIS(vector<int>& nums) {
         int n = nums.size();
-        vector<vector<int>>dp(n+1,vector<int>(n+1,0));
+        vector<int>prev(n+1,0),cur(n+1,0);
         if(n==0)
         return 0;
         for(int ind=0;ind<n;ind++){
@@ -10,14 +10,15 @@ public:
                 int take = 0;
                 int nottake = 0;
                 if(last == -1 || nums[ind] < nums[last]){
-                take = 1+dp[ind][ind+1];
-                nottake = dp[ind][last+1];
+                take = 1+prev[ind+1];
+                nottake = prev[last+1];
         }
         else
-        nottake = dp[ind][last+1];
-        dp[ind+1][last+1]=max(take,nottake);
+        nottake = prev[last+1];
+        cur[last+1]=max(take,nottake);
             }
+             prev = cur;
         }
-        return dp[n][0];
+        return prev[0];
     }
 };
